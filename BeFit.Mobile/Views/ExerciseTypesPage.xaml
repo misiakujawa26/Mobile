@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BeFit.Mobile.Views.ExerciseTypesPage"
+             Title="Baza Ćwiczeń"
+             BackgroundColor="#121212">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+
+        <Label Grid.Row="0" Text="Słownik Typów Ćwiczeń" 
+               FontSize="22" FontAttributes="Bold" TextColor="White" 
+               HorizontalOptions="Center" Margin="0,0,0,15"/>
+
+        <ListView Grid.Row="1" x:Name="ExercisesListView" BackgroundColor="Transparent">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid ColumnDefinitions="*, Auto" Padding="10">
+                            <Label Grid.Column="0" Text="{Binding Name}" TextColor="White" VerticalOptions="Center" FontSize="16"/>
+
+                            <Button Grid.Column="1" Text="Usuń" 
+                                    IsVisible="{Binding IsAdmin, Source={RelativeSource AncestorType={x:Type ContentPage}}}" 
+                                    Clicked="OnDeleteExerciseClicked" 
+                                    CommandParameter="{Binding .}" 
+                                    BackgroundColor="DarkRed" 
+                                    TextColor="White" 
+                                    HeightRequest="35"/>
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <VerticalStackLayout Grid.Row="2" x:Name="AdminPanel" Spacing="10" Margin="0,15,0,0">
+            <BoxView Color="Gray" HeightRequest="1" HorizontalOptions="Fill"/>
+            <Label Text="Panel Administratora" TextColor="#512BD4" FontAttributes="Bold"/>
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                <Entry x:Name="NewExerciseEntry" Placeholder="Nazwa nowego ćwiczenia" PlaceholderColor="Gray" TextColor="White" Grid.Column="0"/>
+                <Button Text="Dodaj" Clicked="OnAddExerciseClicked" BackgroundColor="#512BD4" TextColor="White" Grid.Column="1"/>
+            </Grid>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

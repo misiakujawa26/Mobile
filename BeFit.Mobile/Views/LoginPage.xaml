@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BeFit.Mobile.Views.LoginPage"
+             Title="Logowanie BeFit"
+             BackgroundColor="#121212">
+
+    <VerticalStackLayout Padding="30" VerticalOptions="Center" Spacing="20">
+        <Image Source="dotnet_bot.png" HeightRequest="120" HorizontalOptions="Center" />
+
+        <Label Text="Witaj w BeFit!" 
+               FontSize="28" 
+               FontAttributes="Bold" 
+               TextColor="White" 
+               HorizontalOptions="Center" />
+
+        <Entry x:Name="UsernameEntry" 
+               Placeholder="Nazwa użytkownika (np. admin lub user1)" 
+               PlaceholderColor="Gray"
+               TextColor="White" />
+
+        <Entry x:Name="PasswordEntry" 
+               Placeholder="Hasło" 
+               IsPassword="True" 
+               PlaceholderColor="Gray"
+               TextColor="White" />
+
+        <Button Text="Zaloguj się" 
+                Clicked="OnLoginClicked" 
+                BackgroundColor="#512BD4" 
+                TextColor="White" 
+                HeightRequest="50" />
+
+        <Button Text="Nie masz konta? Zarejestruj się" 
+                Clicked="OnNavigateToRegisterClicked" 
+                BackgroundColor="Transparent" 
+                TextColor="#512BD4" />
+
+        <Label Text="*Wpisz login 'admin' i hasło 'admin' aby wejść jako Administrator bazy ćwiczeń."
+               TextColor="Gray" FontSize="12" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+    </VerticalStackLayout>
+</ContentPage>

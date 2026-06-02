@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BeFit.Mobile.Views.SessionsListPage"
+             Title="Twoje Treningi"
+             BackgroundColor="#121212">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+
+        <Label Grid.Row="0" x:Name="WelcomeLabel" Text="Twoje Sesje Treningowe" 
+               FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" Margin="0,0,0,15"/>
+
+        <ListView Grid.Row="1" x:Name="SessionsListView" BackgroundColor="Transparent" HasUnevenRows="True">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Frame BackgroundColor="#1E1E1E" BorderColor="#2C2C2C" Margin="0,5" Padding="12">
+                            <Grid ColumnDefinitions="*, Auto, Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                    <Label Text="{Binding ExerciseName}" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                                    <Label Text="{Binding Date, StringFormat='Data: {0:dd.MM.yyyy}'}" TextColor="Gray" FontSize="14"/>
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Label Text="{Binding StartTime, StringFormat='Od: {0:hh\\:mm}'}" TextColor="Gray"/>
+                                        <Label Text="{Binding EndTime, StringFormat='Do: {0:hh\\:mm}'}" TextColor="Gray"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <Button Grid.Column="1" Text="✏️" BackgroundColor="Transparent" 
+                                        CommandParameter="{Binding .}" Clicked="OnEditSessionClicked" WidthRequest="40"/>
+                                <Button Grid.Column="2" Text="🗑️" BackgroundColor="Transparent" 
+                                        CommandParameter="{Binding .}" Clicked="OnDeleteSessionClicked" WidthRequest="40"/>
+                            </Grid>
+                        </Frame>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="10" Margin="0,15,0,0">
+            <BoxView Color="Gray" HeightRequest="1"/>
+            <Label Text="Dodaj/Edytuj sesję" TextColor="White" FontAttributes="Bold"/>
+
+            <Picker x:Name="ExercisePicker" Title="Wybierz ćwiczenie" TextColor="White"/>
+            <DatePicker x:Name="SessionDatePicker" MinimumDate="01/01/2025" TextColor="White"/>
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                <TimePicker x:Name="StartTimePicker" Time="16:00:00" Grid.Column="0"/>
+                <TimePicker x:Name="EndTimePicker" Time="17:30:00" Grid.Column="1"/>
+            </Grid>
+
+            <Button x:Name="SaveButton" Text="Zapisz trening" Clicked="OnAddSessionClicked" BackgroundColor="#512BD4" TextColor="White"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
